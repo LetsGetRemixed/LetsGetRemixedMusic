@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'"
+    />
+    <title>Remixed</title>
+    <link rel="stylesheet" href="styles/base.css" />
+    <link rel="stylesheet" href="styles/layout.css" />
+    <link rel="stylesheet" href="styles/views.css" />
+    <link rel="stylesheet" href="styles/mini.css" />
+  </head>
+  <body>
+    <!-- ===================== Full application ===================== -->
+    <div id="app">
+      <aside id="sidebar">
+        <div class="brand drag">
+          <img class="brand-mark" src="assets/logo.svg" alt="" draggable="false" />
+          <span class="brand-name">Remixed</span>
+        </div>
+
+        <nav class="nav" id="nav">
+          <button class="nav-item" data-route="songs"><i data-icon="music"></i><span>Songs</span></button>
+          <button class="nav-item" data-route="albums"><i data-icon="disc"></i><span>Albums</span></button>
+          <button class="nav-item" data-route="artists"><i data-icon="mic"></i><span>Artists</span></button>
+          <button class="nav-item" data-route="favorites"><i data-icon="heart"></i><span>Favorites</span></button>
+        </nav>
+
+        <div class="side-head">
+          <span>Playlists</span>
+          <button class="icon-btn small" id="new-playlist" title="New playlist"><i data-icon="plus"></i></button>
+        </div>
+        <div class="playlist-list" id="playlist-list"></div>
+
+        <div class="side-foot">
+          <div class="scan" id="scan" hidden>
+            <div class="scan-row">
+              <span class="scan-text" id="scan-text">Looking for music…</span>
+              <button class="icon-btn small" id="scan-cancel" title="Stop"><i data-icon="x"></i></button>
+            </div>
+            <div class="scan-bar"><div class="scan-fill" id="scan-fill"></div></div>
+          </div>
+          <button class="btn btn-soft wide" id="add-music"><i data-icon="folder-plus"></i><span>Add music</span></button>
+        </div>
+      </aside>
+
+      <section id="main">
+        <header id="topbar" class="drag">
+          <div class="history no-drag">
+            <button class="icon-btn" id="nav-back" title="Back"><i data-icon="chevron-left"></i></button>
+            <button class="icon-btn" id="nav-forward" title="Forward"><i data-icon="chevron-right"></i></button>
+          </div>
+          <label class="search no-drag">
+            <i data-icon="search"></i>
+            <input id="search" type="text" placeholder="Search songs, artists, albums" spellcheck="false" autocomplete="off" />
+            <button class="icon-btn small" id="search-clear" title="Clear" hidden><i data-icon="x"></i></button>
+          </label>
+          <div class="spacer"></div>
+          <div class="win-controls no-drag">
+            <button class="win-btn win-mini" data-action="mini" title="Switch to mini player (Ctrl+M)">
+              <i data-icon="pip"></i>
+            </button>
+            <span class="win-sep"></span>
+            <button class="win-btn" id="win-min" title="Minimize"><i data-icon="minus"></i></button>
+            <button class="win-btn" id="win-max" title="Maximize"><i data-icon="square"></i></button>
+            <button class="win-btn win-close" id="win-close" title="Close"><i data-icon="x"></i></button>
+          </div>
+        </header>
+
+        <div id="stage">
+          <main id="content" tabindex="-1">
+            <div id="view"></div>
+          </main>
+
+          <aside id="queue" hidden>
+            <div class="q-head">
+              <h2>Queue</h2>
+              <button class="btn btn-text" id="queue-clear">Clear</button>
+              <button class="icon-btn small" data-action="toggle-queue" title="Close queue"><i data-icon="x"></i></button>
+            </div>
+            <div class="q-scroll" id="queue-body"></div>
+          </aside>
+        </div>
+      </section>
+
+      <footer id="playerbar">
+        <div class="pb-track">
+          <div class="pb-art" data-bind="art"></div>
+          <div class="pb-meta">
+            <div class="pb-title" data-bind="title" data-action="goto-album" title="Go to album"></div>
+            <div class="pb-artist" data-bind="artist"></div>
+          </div>
+          <button class="icon-btn fav-btn" data-action="fav-current" title="Add to Favorites"><i data-icon="heart"></i></button>
+        </div>
+
+        <div class="pb-center">
+          <div class="pb-controls">
+            <button class="icon-btn" data-action="shuffle" title="Shuffle"><i data-icon="shuffle"></i></button>
+            <button class="icon-btn big" data-action="prev" title="Previous (Ctrl+←)"><i data-icon="prev"></i></button>
+            <button class="play-btn" data-action="toggle-play" title="Play (Space)"><i data-icon="play"></i></button>
+            <button class="icon-btn big" data-action="next" title="Next (Ctrl+→)"><i data-icon="next"></i></button>
+            <button class="icon-btn" data-action="repeat" title="Repeat"><i data-icon="repeat"></i></button>
+          </div>
+          <div class="pb-seek">
+            <span class="time" data-bind="time">0:00</span>
+            <input class="slider" data-slider="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" />
+            <span class="time" data-bind="duration">0:00</span>
+          </div>
+        </div>
+
+        <div class="pb-right">
+          <button class="icon-btn" data-action="toggle-queue" title="Queue"><i data-icon="queue"></i></button>
+          <div class="volume">
+            <button class="icon-btn" data-action="mute" title="Mute (M)"><i data-icon="volume-2"></i></button>
+            <input class="slider" data-slider="volume" type="range" min="0" max="100" value="80" aria-label="Volume" />
+          </div>
+          <button class="icon-btn" data-action="mini" title="Switch to mini player (Ctrl+M)"><i data-icon="pip"></i></button>
+        </div>
+      </footer>
+    </div>
+
+    <!-- ===================== Mini player ===================== -->
+    <div id="mini">
+      <div class="mini-art" data-bind="art"></div>
+      <div class="mini-body">
+        <div class="mini-top">
+          <div class="mini-meta">
+            <div class="mini-title" data-bind="title"></div>
+            <div class="mini-artist" data-bind="artist"></div>
+          </div>
+          <div class="mini-win">
+            <button class="icon-btn tiny" data-action="pin" title="Keep on top"><i data-icon="pin"></i></button>
+            <button class="icon-btn tiny" data-action="expand" title="Back to full player"><i data-icon="expand"></i></button>
+            <button class="icon-btn tiny close" id="mini-close" title="Close"><i data-icon="x"></i></button>
+          </div>
+        </div>
+
+        <div class="mini-controls">
+          <button class="icon-btn tiny" data-action="shuffle" title="Shuffle"><i data-icon="shuffle"></i></button>
+          <button class="icon-btn" data-action="prev" title="Previous"><i data-icon="prev"></i></button>
+          <button class="play-btn small" data-action="toggle-play" title="Play"><i data-icon="play"></i></button>
+          <button class="icon-btn" data-action="next" title="Next"><i data-icon="next"></i></button>
+          <button class="icon-btn tiny" data-action="repeat" title="Repeat"><i data-icon="repeat"></i></button>
+          <div class="mini-volume">
+            <button class="icon-btn tiny" data-action="mute" title="Mute"><i data-icon="volume-2"></i></button>
+            <input class="slider" data-slider="volume" type="range" min="0" max="100" value="80" aria-label="Volume" />
+          </div>
+        </div>
+
+        <div class="mini-seek">
+          <span class="time" data-bind="time">0:00</span>
+          <input class="slider" data-slider="seek" type="range" min="0" max="1000" value="0" aria-label="Seek" />
+          <span class="time" data-bind="duration">0:00</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================== Overlays ===================== -->
+    <div id="drop-overlay" hidden>
+      <div class="drop-card">
+        <i data-icon="folder-plus"></i>
+        <strong>Drop to add to your library</strong>
+        <span>Folders are scanned for music automatically</span>
+      </div>
+    </div>
+    <div id="layer"></div>
+    <div id="toasts"></div>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

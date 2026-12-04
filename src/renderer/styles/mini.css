@@ -1,0 +1,133 @@
+/* The mini player: shown instead of the full app when the window shrinks. */
+
+#mini {
+  display: none;
+}
+
+body.mini #app,
+body.mini #drop-overlay,
+body.mini #toasts {
+  display: none !important;
+}
+
+body.mini #mini {
+  position: relative;
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+  border: 1px solid rgba(196, 147, 255, 0.22);
+  background: linear-gradient(120deg, #1d1133 0%, #0c0716 75%);
+  /* The whole surface drags the window; controls opt out below. */
+  -webkit-app-region: drag;
+}
+
+#mini button,
+#mini input {
+  -webkit-app-region: no-drag;
+}
+
+.mini-art {
+  position: relative;
+  flex: none;
+  height: 100%;
+  background: var(--surface-2);
+  aspect-ratio: 1;
+}
+
+/* Fade the artwork's right edge into the panel. */
+.mini-art::after {
+  position: absolute;
+  background: linear-gradient(90deg, transparent 72%, rgba(18, 10, 32, 0.85));
+  content: '';
+  inset: 0;
+}
+
+.mini-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  padding: 11px 12px 9px 14px;
+}
+
+.mini-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.mini-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.mini-title {
+  overflow: hidden;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-artist {
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-win {
+  display: flex;
+  flex: none;
+  gap: 1px;
+  margin: -4px -5px 0 0;
+}
+
+.mini-win .close:hover {
+  background: #e81123;
+  color: #fff;
+}
+
+.mini-controls {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  margin-left: -5px;
+}
+
+.mini-controls .icon-btn:not(.tiny) {
+  width: 32px;
+  height: 32px;
+}
+
+.mini-controls .play-btn {
+  margin: 0 3px;
+}
+
+.mini-volume {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.mini-volume .slider {
+  width: 62px;
+}
+
+.mini-seek {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.mini-seek .slider {
+  flex: 1;
+  min-width: 0;
+}
+
+.mini-seek .time {
+  min-width: 30px;
+  font-size: 11px;
+}

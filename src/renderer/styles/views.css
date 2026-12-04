@@ -1,0 +1,520 @@
+/* Content area: page headers, the track list, album/artist grids, empty states. */
+
+/* ----------------------------------------------------------- page header */
+
+.page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 20px;
+  padding: 14px 12px 18px 0;
+}
+
+.page-head h1 {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.sub {
+  margin-top: 4px;
+  color: var(--text-2);
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ------------------------------------------------------------------ hero */
+
+.hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  padding: 18px 12px 26px 0;
+}
+
+.hero-cover {
+  width: 208px;
+  border-radius: 14px;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 0 80px rgba(139, 92, 246, 0.22);
+}
+
+.hero-cover.round {
+  border-radius: 50%;
+}
+
+.hero-cover.favorites {
+  display: grid;
+  place-items: center;
+  background: var(--grad);
+  color: #fff;
+}
+
+.hero-cover.favorites .icon {
+  width: 84px;
+  height: 84px;
+}
+
+.hero-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-kind {
+  color: var(--accent-2);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  display: -webkit-box;
+  margin: 6px 0 10px;
+  padding-bottom: 0.08em; /* keeps descenders from being clipped by the line clamp */
+  overflow: hidden;
+  font-size: clamp(32px, 5cqw, 60px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.hero-meta {
+  overflow: hidden;
+  color: var(--text-2);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+/* ------------------------------------------------------------ track list */
+
+.tl {
+  --cols: 44px minmax(0, 5fr) minmax(0, 3fr) 34px 60px 34px;
+}
+
+.tl.no-album {
+  --cols: 44px minmax(0, 1fr) 34px 60px 34px;
+}
+
+.tl.no-album .c-album {
+  display: none;
+}
+
+.tl.empty {
+  display: none;
+}
+
+.tl-head,
+.row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  align-items: center;
+  column-gap: 12px;
+  padding: 0 12px;
+}
+
+.tl-head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 36px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(9, 6, 16, 0.9);
+  color: var(--text-3);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(14px);
+}
+
+.tl-head .c-idx {
+  text-align: center;
+}
+
+.tl-head .c-dur {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.tl-head .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.tl-body {
+  position: relative;
+  margin-top: 6px;
+}
+
+.row {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 56px;
+  border-radius: 9px;
+}
+
+.row:hover {
+  background: rgba(255, 255, 255, 0.055);
+}
+
+.row.selected {
+  background: rgba(157, 92, 255, 0.21);
+}
+
+.row.selected:hover {
+  background: rgba(157, 92, 255, 0.28);
+}
+
+.c-idx {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.row-play {
+  display: none;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  color: #fff;
+}
+
+.row-play:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.row:hover .num,
+.row:hover .eq,
+.row.current .num {
+  display: none;
+}
+
+.row:hover .row-play {
+  display: grid;
+}
+
+/* The animated "now playing" bars. */
+.eq {
+  display: none;
+  align-items: flex-end;
+  gap: 2px;
+  height: 14px;
+}
+
+.row.current:not(:hover) .eq {
+  display: flex;
+}
+
+.eq i {
+  width: 3px;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--accent-2);
+  transform: scaleY(0.35);
+  transform-origin: bottom;
+  animation: eq 0.9s ease-in-out infinite paused;
+}
+
+.eq i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+
+.eq i:nth-child(3) {
+  animation-delay: -0.6s;
+}
+
+body.is-playing .eq i {
+  animation-play-state: running;
+}
+
+.when-playing,
+body.is-playing .row.current .when-paused {
+  display: none;
+}
+
+body.is-playing .row.current .when-playing {
+  display: block;
+}
+
+.c-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.thumb {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  background-color: var(--surface-2);
+  object-fit: cover;
+}
+
+.tt {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.t,
+.a,
+.c-album {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.t {
+  font-weight: 600;
+}
+
+.row.current .t {
+  color: var(--accent-2);
+}
+
+.a {
+  color: var(--text-2);
+  font-size: 12.5px;
+}
+
+.c-album {
+  color: var(--text-2);
+  font-size: 13px;
+}
+
+.row .c-dur {
+  color: var(--text-2);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.row .c-fav .icon-btn,
+.row .c-more .icon-btn {
+  opacity: 0;
+}
+
+.row:hover .c-fav .icon-btn,
+.row:hover .c-more .icon-btn,
+.row.selected .c-more .icon-btn {
+  opacity: 1;
+}
+
+.row .c-fav .fav.on {
+  color: var(--accent-2);
+  opacity: 1;
+}
+
+.row.missing .t,
+.row.missing .a,
+.row.missing .c-album,
+.row.missing .thumb {
+  opacity: 0.42;
+}
+
+/* Where dragged songs will be inserted. */
+.tl-drop {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 4;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent-2);
+  box-shadow: 0 0 10px var(--accent);
+  pointer-events: none;
+}
+
+@container (max-width: 600px) {
+  .tl {
+    --cols: 44px minmax(0, 1fr) 34px 60px 34px;
+  }
+
+  .tl .c-album {
+    display: none;
+  }
+
+  .hero-cover {
+    width: 150px;
+  }
+}
+
+/* ----------------------------------------------------------------- grids */
+
+.grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(172px, 1fr));
+  gap: 14px 12px;
+  padding: 4px 12px 0 0;
+  margin-left: -12px;
+}
+
+.card {
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid transparent;
+  border-radius: 14px;
+  cursor: pointer;
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    transform 0.18s;
+  contain-intrinsic-size: auto 250px;
+  content-visibility: auto;
+}
+
+.card:hover {
+  border-color: var(--line-strong);
+  background: rgba(157, 92, 255, 0.13);
+  transform: translateY(-2px);
+}
+
+/* The card being dragged to a new place, and the line showing where it will land. */
+.card.dragging {
+  opacity: 0.35;
+}
+
+.grid-line {
+  position: absolute;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--accent-2);
+  box-shadow: 0 0 12px var(--accent);
+  pointer-events: none;
+}
+
+.card-art {
+  position: relative;
+}
+
+.card-cover {
+  width: 100%;
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48);
+}
+
+.card.round .card-cover {
+  border-radius: 50%;
+}
+
+.card-play {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  transform: translateY(8px);
+  opacity: 0;
+  transition:
+    opacity 0.18s,
+    transform 0.18s,
+    filter 0.15s;
+}
+
+.card:hover .card-play,
+.card-play:focus-visible {
+  transform: none;
+  opacity: 1;
+}
+
+.card:hover .card-play:hover {
+  transform: scale(1.07);
+}
+
+.card-title {
+  margin-top: 12px;
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card-sub {
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--text-2);
+  font-size: 12.5px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card.round .card-title,
+.card.round .card-sub {
+  text-align: center;
+}
+
+/* ---------------------------------------------------------- empty states */
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 8vh 20px 40px;
+  color: var(--text-2);
+  text-align: center;
+}
+
+.empty.compact {
+  padding-top: 5vh;
+}
+
+.empty-icon {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 8px;
+  border-radius: 26px;
+  background: var(--accent-soft);
+  box-shadow: 0 0 70px rgba(157, 92, 255, 0.36);
+  color: var(--accent-2);
+}
+
+.empty-icon .icon {
+  width: 38px;
+  height: 38px;
+}
+
+.empty h2 {
+  color: var(--text);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.empty p {
+  max-width: 440px;
+  line-height: 1.55;
+}
+
+.empty-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
